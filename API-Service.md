@@ -138,6 +138,7 @@ for the presence of other bots from the same service.
     >    "origin": {
     >        "id": "13caae5a-3a36-4d57-bf18-18a58882fdc7",
     >        "name": "Mr. User",
+    >        "handle": "user123",
     >        "accent_id": 1
     >    },
     >    "token": "abc123...",
