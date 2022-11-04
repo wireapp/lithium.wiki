@@ -1,5 +1,5 @@
 
-# Service Providers
+# Service Providers
 
 A service provider is an entity with a registered, verified and approved
 provider account through which it provides services to Wire users.
@@ -8,17 +8,17 @@ provider account through which it provides services to Wire users.
 
   * [Accounts](#accounts)
   * [Services](#services)
-    * [Authentication](#services-authentication)
-    * [Bots](#services-bots)
-        * [State](#services-bots-state)
-        * [Lifecycle](#services-bots-lifecycle)
-        * [API](#services-bots-api)
-    * [TLS](#services-tls)
-  * [Fingerprint Verification](#fingerprints)
+    * [Authentication](#authentication)
+    * [Bots](#bots)
+        * [State](#state)
+        * [Lifecycle](#lifecycle)
+        * [API](#api)
+    * [TLS](#tls)
+  * [Fingerprint Verification](#fingerprint-verification)
   * [FAQ](#faq)
 
-<a name="accounts"/>
-## Accounts
+
+## Accounts
 
 Provider accounts are registered and administered through a dedicated
 website, [developer.wire.com](https://developer.wire.com/) (TODO!).
@@ -42,7 +42,7 @@ Mechanisms for two-factor authentication or self-service password
 reset based on multiple security factors are being considered as
 future enhancements.
 
-<a name="services"/>
+
 ## Services
 
 A service provider manages a set of services that it wants to make
@@ -73,7 +73,7 @@ long-term identity key of the bot does not change, that recovery
 will be transparent (i.e. without alerting the user) even in verified
 conversations.
 
-<a name="services-authentication"/>
+
 ### Authentication
 
 Wire shares a secret bearer token with each registered service, which
@@ -86,7 +86,7 @@ bot is created in. These tokens are referred to as "bot tokens". Bot
 tokens do not expire but they are implicitly invalidated when the
 associated bot is removed from the conversation.
 
-<a name="services-bots"/>
+
 ### Bots
 
 When a user adds a service to a conversation, the service (in cooperation with
@@ -100,7 +100,6 @@ by the user and if the service allows it, i.e. if it does not respond with an
 appropriate error when receiving a [bot creation requests](API-Service#outbound-create)
 with a conversation ID for which the service already has an active bot.
 
-<a name="services-bots-state"/>
 #### State
 
 At a minimum, a bot must maintain the following state in order to operate:
@@ -133,7 +132,7 @@ single bot in a conversation, it may do so based on the conversation ID given
 to the service in outbound [bot creation](API-Service#outbound-create) and
 [message](API-Service#outbound-message) requests.
 
-<a name="services-bots-lifecycle"/>
+
 #### Lifecycle
 
 A bot is created and destroyed as it is added and removed from a conversation,
@@ -155,7 +154,6 @@ users and the bot can begin exchanging messages.  While the bot is in the conver
 Wire forwards all messages in that conversation to the bot
 via a [bot message request](API-Service#outbound-message).
 
-<a name="services-bots-api"/>
 #### API
 
 The external service API is the name for the collective set of APIs used for communication
@@ -164,7 +162,6 @@ To implement that API, a service must be able to accept all the [outbound](API-S
 requests made by Wire and itself make [inbound](API-Service#inbound) requests as necessary to
 implement the desired functionality.
 
-<a name="services-tls"/>
 ### TLS
 
 TLS is mandatory for communication between Wire and services in both directions.
@@ -203,7 +200,6 @@ please see [Certificate and Public Key Pinning](https://www.owasp.org/index.php/
 > `-----END PUBLIC KEY-----`, respectively, which is an indicator of the correct
 > format. Other formats may be supported in the future.
 
-<a name="fingerprints"/>
 ## Fingerprint Verification
 
 In the context of end-to-end encryption, fingerprint verification is necessary
@@ -228,7 +224,6 @@ and widely trusted CA for a provider website. Ultimately, Wire users can only
 trust bots and their services to the degree to which they trust the owning
 provider.
 
-<a name="faq"/>
 ## FAQ
 
 Q: How do I extract a PEM-encoded RSA public key from my PEM-encoded RSA key pair
