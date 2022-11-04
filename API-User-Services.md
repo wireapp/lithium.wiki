@@ -1,20 +1,6 @@
 
-# Services API
+# Services API
 
-## Contents
-
-  * [Overview](#overview)
-  * [Search](#search)
-    * [Tags](#search-tags)
-    * [Name](#search-name)
-    * [Examples](#search-examples)
-  * [Profiles](#profiles)
-    * [Provider](#profiles-provider)
-    * [Service](#profiles-service)
-  * [Bots](#bots)
-    * [Add Bot](#bots-add)
-    * [Remove Bot](#bots-remove)
-  * [Tag List](#tags-list)
 
 ## Overview
 
@@ -23,7 +9,6 @@ conversations in the form of bots. An overview of the concepts of services
 and service providers [can be found here](Concepts-Service-Providers).
 
 - - -
-<a name="search"/>
 ## Search
 
 The public service directory is located under the `/services` endpoint and
@@ -32,8 +17,7 @@ of both. A search query must use the `GET` HTTP method and mention at least
 one tag. The result of a search query is a JSON response with a list of
 [service profiles](#profiles-service), lexicographically sorted by their names.
 
-<a name="search-tags"/>
-### Tags
+### Tags
 
 Tags are specified using the `tags` query parameter. The abstract syntax accepted
 by the query parameter in informal EBNF can be described as follows:
@@ -48,14 +32,12 @@ Thereby
   * `AllTags` is a logical conjunction (i.e. AND) of 1 to 3 tags.
   * A `tag` is any valid [service tag](#tags-list).
 
-<a name="search-name"/>
-### Name
+### Name
 
 A service name can be specified using the `start` query parameter and performs
 a simple prefix match (case-insensitive), returning only those services whose names
 come after the specified `start` name in lexicographic order.
 
-<a name="search-examples"/>
 ### Examples
 
 Get services tagged with either `quiz` or `sports`.
@@ -76,10 +58,8 @@ Get services tagged with both `quiz` and `sports`, having names starting with
     > GET /services?tags=quiz.sports&start=Foot
 
 - - -
-<a name="profiles"/>
 ## Profiles
 
-<a name="profiles-provider"/>
 ### Provider
 
 A provider profile can be obtained by sending a `GET` request to
@@ -107,7 +87,6 @@ Example:
     <   "description": "The Wire Team"
     < }
 
-<a name="profiles-service"/>
 ### Service
 
 Service profiles can be obtained by sending a `GET` request to
@@ -147,8 +126,7 @@ Example:
     < ]
 
 - - -
-<a name="bots"/>
-## Bots
+## Bots
 
 Bots are constrained users that act as an interface for communication
 with an external service. Bots can be distinguished from regular users
@@ -160,8 +138,7 @@ attributes:
   * `id` (String): The service ID.
   * `provider` (String): The provider ID.
 
-<a name="bots-add"/>
-### Add Bot
+### Add Bot
 
 #### Request
 
@@ -234,7 +211,6 @@ Example:
     <    }
     < }
 
-<a name="bots-remove"/>
 ### Remove Bot
 
 To remove a bot from a conversation, send a `DELETE` request to
@@ -266,7 +242,6 @@ Example:
 
 If the bot is not a member of the conversation, a `204` response is returned.
 
-<a name="tags-list"/>
 ## Tag List
 
 > Note: This list of tags is an early draft and subject to change.
