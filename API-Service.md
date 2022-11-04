@@ -1,23 +1,6 @@
 
 # External Service API
 
-## Contents
-
-  * [Overview](#overview)
-  * [Credentials](#credentials)
-  * [Outbound](#outbound)
-    * [Authentication](#outbound-auth)
-    * [Create Bot](#outbound-create)
-    * [New Message](#outbound-message)
-  * [Inbound](#inbound)
-    * [Authentication](#inbound-auth)
-    * [Self](#inbound-self)
-    * [Client](#inbound-client)
-    * [Users](#inbound-users)
-    * [Conversation](#inbound-conversation)
-    * [Message](#inbound-message)
-    * [Asset](#inbound-asset)
-
 ## Overview
 
 The external service APIs are the interface between Wire and external services.
@@ -25,7 +8,7 @@ The APIs are classified as either *inbound* or *outbound* from the
 perspective of Wire in this document. On *outbound* APIs Wire acts
 as a client whereas on *inbound* APIs Wire acts as a server.
 
-## Credentials
+## Credentials
 
 Interaction between Wire and an external service involves usage of three
 different credentials:
@@ -51,7 +34,6 @@ All request paths are implied to be relative to a service's registered base URL,
 as it is shown in the service view of the provider account.
 
 - - -
-<a name="outbound-auth"/>
 ### Authentication
 
 Outbound requests towards a service use the primary API token that is assigned
@@ -59,8 +41,7 @@ to the service in the provider account to authenticate requests towards a servic
 The token is sent in the form of an HTTP `Authorization` header using the `Bearer` scheme.
 
 - - -
-<a name="outbound-create"/>
-### Create Bot (POST /bots)
+### Create Bot (POST /bots)
 
 #### Request
 
@@ -178,7 +159,6 @@ for the presence of other bots from the same service.
     < }
 
 - - -
-<a name="outbound-message"/>
 ### New Message (POST /bots/:bot/messages)
 
 #### Request
@@ -287,8 +267,7 @@ The following API requests can be sent from a service to Wire, i.e. the service
 acts as a client towards Wire in the context of a single [bot](Concepts-Service-Providers#services-bots).
 
 - - -
-<a name="inbound-auth"/>
-### Authentication
+### Authentication
 
 Inbound requests from services on the bot API must use the bot tokens given
 to the service as part of [bot creation requests](#outbound-create). The tokens
@@ -296,8 +275,7 @@ must be included in the requests in the form of an HTTP `Authorization` header
 using the `Bearer` scheme.
 
 - - -
-<a name="inbound-self"/>
-### Self
+### Self
 
 #### GET /bot/self
 
@@ -342,10 +320,8 @@ Example:
     < 200 OK
 
 - - -
-<a name="inbound-client"/>
 ### Client
 
-<a name="inbound-client-get"/>
 #### GET /bot/client
 
 Fetch the bot's own client information. The following attributes are returned:
@@ -367,7 +343,6 @@ Example:
     <    "time": "2016-03-16T13:29:14.123Z"
     < }
 
-<a name="inbound-client-prekeys-list"/>
 #### GET /bot/client/prekeys
 
 List the bot's remaining prekey IDs.
@@ -381,7 +356,6 @@ Example:
     <
     < [ 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 65535 ]
 
-<a name="inbound-client-prekeys-update"/>
 #### POST /bot/client/prekeys
 
 Update the bot's prekeys. The request body must contain a JSON object
@@ -416,11 +390,9 @@ Example:
     < 200 OK
 
 - - -
-<a name="inbound-users"/>
-### Users
+### Users
 
-<a name="inbound-users-prekeys-claim"/>
-#### POST /bot/users/prekeys
+#### POST /bot/users/prekeys
 
 Claim prekeys from one or more clients of one or more users.
 
@@ -458,7 +430,6 @@ Example:
     <    }
     < }
 
-<a name="inbound-users-profiles-get"/>
 #### GET /bot/users
 
 Fetch other user's profiles. A single query parameter is required:
@@ -488,7 +459,6 @@ Example:
     <   }
     < ]
 
-<a name="inbound-users-clients-get"/>
 #### GET /bot/users/:uid/clients
 
 Fetch a user's list of clients. The user ID must be put in the
@@ -519,10 +489,9 @@ Example:
     < ]
 
 - - -
-<a name="inbound-conversation-get"/>
 ### Conversation
 
-#### GET /bot/conversation
+#### GET /bot/conversation
 
 Fetch metadata about the conversation the bot is in.
 
@@ -566,10 +535,9 @@ Example:
     < }
 
 - - -
-<a name="inbound-message"/>
-### Message
+### Message
 
-#### POST /bot/messages
+#### POST /bot/messages
 
 Post an end-to-end encrypted [generic message](https://github.com/wireapp/generic-message-proto)
 to the conversation the bot is in. The JSON request body must contain an object with the
@@ -662,8 +630,7 @@ Example:
     < }
 
 - - -
-<a name="inbound-asset"/>
-### Asset
+### Asset
 
 #### POST /bot/assets
 
